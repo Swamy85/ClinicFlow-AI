@@ -1,0 +1,389 @@
+
+/* =========================================
+   CLINICFLOW AI — SPECIALTIES SECTION
+========================================= */
+
+.specialties-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(2.75rem, 4vw, 3.75rem) 0;
+
+  background:
+    radial-gradient(620px 380px at 10% 0%, rgba(34, 199, 214, 0.1), transparent 65%),
+    radial-gradient(560px 360px at 92% 100%, rgba(167, 139, 250, 0.1), transparent 65%),
+    linear-gradient(180deg, #F2F8FB 0%, #F6FAFD 100%);
+}
+
+.specialties-heading {
+  max-width: 720px;
+  margin: 0 auto clamp(2.5rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.specialties-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 18px;
+  padding: 7px 15px;
+
+  color: var(--color-brand-teal-dark);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(8, 126, 139, 0.14);
+  border-radius: var(--radius-pill);
+
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.specialties-heading h2 {
+  margin: 0 0 16px;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.8vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.specialties-heading h2 span {
+  background: linear-gradient(100deg, #087E8B 0%, #12A3B3 50%, #22C7D6 85%, #3B82F6 125%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.specialties-heading p {
+  max-width: 560px;
+  margin: 0 auto;
+
+  color: var(--color-text-secondary);
+
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================
+   SPECIALTY CARD
+========================================= */
+
+.specialties-section .specialty-card {
+  position: relative;
+
+  display: flex;
+  min-width: 0;
+  min-height: 236px;
+  flex-direction: column;
+
+  padding: 24px;
+  overflow: hidden;
+
+  color: inherit;
+  background: #FFFFFF;
+
+  border: 1px solid rgba(16, 42, 67, 0.07);
+  border-radius: 20px;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.03),
+    0 8px 22px rgba(16, 42, 67, 0.04);
+
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-smooth);
+}
+
+/* Soft tinted glow in the corner */
+.specialties-section .specialty-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+
+  width: 120px;
+  height: 120px;
+
+  background: radial-gradient(circle, rgba(34, 199, 214, 0.16), transparent 70%);
+  border-radius: 50%;
+
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 2)::before {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 3)::before {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.2), transparent 70%);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 4)::before {
+  background: radial-gradient(circle, rgba(255, 138, 128, 0.2), transparent 70%);
+}
+
+.specialties-section .specialty-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(8, 126, 139, 0.24);
+
+  box-shadow:
+    0 2px 6px rgba(8, 126, 139, 0.05),
+    0 20px 44px rgba(16, 42, 67, 0.1);
+}
+
+.specialties-section .specialty-card:hover::before {
+  opacity: 1;
+}
+
+.specialties-section .specialty-card:focus-visible,
+.specialties-footer a:focus-visible {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+.specialties-section .specialty-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.specialties-section .specialty-icon {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+
+  color: #FFFFFF;
+  background: var(--gradient-brand);
+
+  border-radius: 15px;
+
+  box-shadow: 0 7px 16px rgba(8, 126, 139, 0.22);
+
+  transition:
+    transform var(--transition-bounce),
+    box-shadow var(--transition-normal);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 2) .specialty-icon {
+  background: var(--gradient-blue);
+  box-shadow: 0 7px 16px rgba(59, 130, 246, 0.22);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 3) .specialty-icon {
+  background: var(--gradient-lavender);
+  box-shadow: 0 7px 16px rgba(124, 107, 240, 0.24);
+}
+
+.specialties-section .specialty-card:nth-child(4n + 4) .specialty-icon {
+  background: var(--gradient-peach);
+  box-shadow: 0 7px 16px rgba(255, 138, 128, 0.26);
+}
+
+.specialties-section .specialty-card:hover .specialty-icon {
+  transform: translateY(-3px) rotate(-5deg);
+}
+
+.specialties-section .specialty-index {
+  color: rgba(16, 42, 67, 0.16);
+
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.specialties-section .specialty-card h3 {
+  margin: 0 0 7px;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.specialties-section .specialty-card p {
+  margin: 0 0 16px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.specialties-section .specialty-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: auto;
+
+  color: var(--color-brand-teal-dark);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.specialties-section .specialty-arrow svg,
+.specialties-footer a svg {
+  transition: transform var(--transition-normal);
+}
+
+.specialties-section .specialty-card:hover .specialty-arrow svg,
+.specialties-footer a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   BOTTOM ACTION
+========================================= */
+
+.specialties-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  margin-top: 36px;
+}
+
+.specialties-footer p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 14px;
+}
+
+.specialties-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+
+  padding: 0 18px;
+
+  color: var(--color-brand-teal-dark);
+  background: #FFFFFF;
+
+  border: 1px solid rgba(8, 126, 139, 0.2);
+  border-radius: var(--radius-pill);
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 2px 8px rgba(8, 126, 139, 0.06);
+
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.specialties-footer a:hover {
+  background: var(--color-brand-teal-light);
+  border-color: rgba(8, 126, 139, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(8, 126, 139, 0.12);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .specialties-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .specialties-heading {
+    margin-bottom: 36px;
+  }
+
+  .specialties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .specialties-heading {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .specialties-heading h2 {
+    font-size: 1.9rem;
+    letter-spacing: -0.035em;
+  }
+
+  .specialties-heading p {
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  .specialties-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .specialties-section .specialty-card {
+    min-height: 0;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .specialties-section .specialty-card-top {
+    margin-bottom: 16px;
+  }
+
+  .specialties-section .specialty-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .specialties-footer {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specialties-section .specialty-card,
+  .specialties-section .specialty-icon,
+  .specialties-section .specialty-arrow svg,
+  .specialties-footer a,
+  .specialties-footer a svg {
+    transition: none;
+  }
+}

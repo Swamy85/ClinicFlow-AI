@@ -1,0 +1,248 @@
+import {
+  DEFAULT_DOCTOR_TIMEZONE,
+  SUPPORTED_TIMEZONES,
+} from "../utils/scheduleTime.js";
+import { APPOINTMENT_DURATION_MINUTES } from "./appointment.js";
+import { NOTIFICATION_TYPES } from "./notification.js";
+import { BILLING_CURRENCY } from "./billing.js";
+
+export const CLINIC_CONFIGURATION_KEY = "clinic";
+
+export const CLINIC_WEEKDAYS = Object.freeze([
+  { value: 0, label: "Sunday", shortLabel: "Sun" },
+  { value: 1, label: "Monday", shortLabel: "Mon" },
+  { value: 2, label: "Tuesday", shortLabel: "Tue" },
+  { value: 3, label: "Wednesday", shortLabel: "Wed" },
+  { value: 4, label: "Thursday", shortLabel: "Thu" },
+  { value: 5, label: "Friday", shortLabel: "Fri" },
+  { value: 6, label: "Saturday", shortLabel: "Sat" },
+]);
+
+export const CLINIC_WEEKDAY_VALUES = Object.freeze(
+  CLINIC_WEEKDAYS.map(({ value }) => value)
+);
+
+export const CLINIC_PROFILE_LIMITS = Object.freeze({
+  NAME_MIN: 2,
+  NAME_MAX: 120,
+  LEGAL_NAME_MAX: 160,
+  DESCRIPTION_MAX: 500,
+  ABOUT_MAX: 2_000,
+  EMAIL_MAX: 254,
+  PHONE_MAX: 25,
+  WEBSITE_MAX: 200,
+  REGISTRATION_NUMBER_MAX: 80,
+  ADDRESS_LINE_MAX: 160,
+  CITY_MAX: 100,
+  STATE_MAX: 100,
+  POSTAL_CODE_MAX: 20,
+  COUNTRY_MAX: 100,
+  LOGO_URL_MAX: 500,
+});
+
+export const CLINIC_TIMEZONES = SUPPORTED_TIMEZONES;
+export const DEFAULT_CLINIC_TIMEZONE = DEFAULT_DOCTOR_TIMEZONE;
+
+// Default hours are a useful starting point in the form. They are not enforced
+// for booking until an administrator explicitly saves operating hours with
+// `configured: true`.
+export const DEFAULT_OPERATING_DAYS = Object.freeze(
+  CLINIC_WEEKDAYS.map(({ value }) =>
+    Object.freeze({
+      dayOfWeek: value,
+      isOpen: value !== 0,
+      openTime: "09:00",
+      closeTime: "18:00",
+      breaks: Object.freeze([]),
+    })
+  )
+);
+
+export const OPERATING_HOURS_LIMITS = Object.freeze({
+  MAX_BREAKS_PER_DAY: 6,
+  MAX_BREAK_LABEL: 80,
+});
+
+export const APPOINTMENT_SETTING_LIMITS = Object.freeze({
+  DURATION_MIN: APPOINTMENT_DURATION_MINUTES.MINIMUM,
+  DURATION_MAX: APPOINTMENT_DURATION_MINUTES.MAXIMUM,
+  BUFFER_MIN: 0,
+  BUFFER_MAX: 120,
+  MIN_ADVANCE_MIN: 0,
+  MIN_ADVANCE_MAX: 7 * 24 * 60,
+  MAX_ADVANCE_DAYS_MIN: 1,
+  MAX_ADVANCE_DAYS_MAX: 365,
+  CUTOFF_MIN: 0,
+  CUTOFF_MAX: 7 * 24 * 60,
+});
+
+export const DEFAULT_APPOINTMENT_SETTINGS = Object.freeze({
+  defaultDurationMinutes: APPOINTMENT_DURATION_MINUTES.DEFAULT,
+  bufferMinutes: 0,
+  minimumAdvanceMinutes: 0,
+  maximumAdvanceDays: 365,
+  allowPatientCancellation: true,
+  cancellationCutoffMinutes: 0,
+  allowPatientReschedule: true,
+  rescheduleCutoffMinutes: 0,
+});
+
+export const CLINIC_CURRENCY = BILLING_CURRENCY;
+
+export const NOTIFICATION_CATEGORIES = Object.freeze({
+  APPOINTMENTS: "appointments",
+  APPOINTMENT_REMINDERS: "appointmentReminders",
+  LABORATORY: "laboratory",
+  BILLING: "billing",
+  PRESCRIPTIONS: "prescriptions",
+  PHARMACY: "pharmacy",
+  STAFF_TASKS: "staffTasks",
+  ADMINISTRATIVE: "administrative",
+});
+
+export const NOTIFICATION_CATEGORY_VALUES = Object.freeze(
+  Object.values(NOTIFICATION_CATEGORIES)
+);
+
+export const NOTIFICATION_CATEGORY_LABELS = Object.freeze({
+  [NOTIFICATION_CATEGORIES.APPOINTMENTS]: "Appointment updates",
+  [NOTIFICATION_CATEGORIES.APPOINTMENT_REMINDERS]: "Appointment reminders",
+  [NOTIFICATION_CATEGORIES.LABORATORY]: "Laboratory updates",
+  [NOTIFICATION_CATEGORIES.BILLING]: "Billing and refund updates",
+  [NOTIFICATION_CATEGORIES.PRESCRIPTIONS]: "Prescription updates",
+  [NOTIFICATION_CATEGORIES.PHARMACY]: "Pharmacy and stock alerts",
+  [NOTIFICATION_CATEGORIES.STAFF_TASKS]: "Staff task updates",
+  [NOTIFICATION_CATEGORIES.ADMINISTRATIVE]: "Administrative messages",
+});
+
+export const NOTIFICATION_CATEGORY_DESCRIPTIONS = Object.freeze({
+  [NOTIFICATION_CATEGORIES.APPOINTMENTS]:
+    "Bookings, confirmations, reschedules, cancellations, completions and no-show notices.",
+  [NOTIFICATION_CATEGORIES.APPOINTMENT_REMINDERS]:
+    "Scheduled reminders before confirmed appointments.",
+  [NOTIFICATION_CATEGORIES.LABORATORY]:
+    "Lab order, sample, result and report notifications.",
+  [NOTIFICATION_CATEGORIES.BILLING]:
+    "Invoices, payments, refunds and payment reminders.",
+  [NOTIFICATION_CATEGORIES.PRESCRIPTIONS]:
+    "Prescription readiness and dispensing updates.",
+  [NOTIFICATION_CATEGORIES.PHARMACY]:
+    "Low-stock, near-expiry and expired-batch alerts.",
+  [NOTIFICATION_CATEGORIES.STAFF_TASKS]:
+    "Task assignment and reassignment notices for staff.",
+  [NOTIFICATION_CATEGORIES.ADMINISTRATIVE]:
+    "Messages sent to patients by clinic staff.",
+});
+
+export const DEFAULT_NOTIFICATION_SETTINGS = Object.freeze(
+  Object.fromEntries(
+    NOTIFICATION_CATEGORY_VALUES.map((category) => [category, true])
+  )
+);
+
+export const NOTIFICATION_TYPE_CATEGORY = Object.freeze({
+  [NOTIFICATION_TYPES.APPOINTMENT_BOOKED]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_CONFIRMED]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_RESCHEDULED]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_CANCELLED]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_COMPLETED]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_NO_SHOW]:
+    NOTIFICATION_CATEGORIES.APPOINTMENTS,
+  [NOTIFICATION_TYPES.APPOINTMENT_REMINDER]:
+    NOTIFICATION_CATEGORIES.APPOINTMENT_REMINDERS,
+  [NOTIFICATION_TYPES.ADMINISTRATIVE_MESSAGE]:
+    NOTIFICATION_CATEGORIES.ADMINISTRATIVE,
+  [NOTIFICATION_TYPES.LAB_ORDER_CREATED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_SAMPLE_COLLECTED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_SAMPLE_REJECTED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_RESULT_SUBMITTED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_RESULT_VERIFIED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_RESULT_REJECTED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_REPORT_UPLOADED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_REPORT_VERIFIED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.LAB_ORDER_RELEASED]:
+    NOTIFICATION_CATEGORIES.LABORATORY,
+  [NOTIFICATION_TYPES.INVOICE_ISSUED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.PAYMENT_RECORDED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.PAYMENT_PARTIALLY_RECORDED]:
+    NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.INVOICE_PAID]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.REFUND_REQUESTED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.REFUND_APPROVED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.REFUND_REJECTED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.REFUND_COMPLETED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.REFUND_FAILED]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.PAYMENT_REMINDER]: NOTIFICATION_CATEGORIES.BILLING,
+  [NOTIFICATION_TYPES.PRESCRIPTION_READY_FOR_DISPENSING]:
+    NOTIFICATION_CATEGORIES.PRESCRIPTIONS,
+  [NOTIFICATION_TYPES.PRESCRIPTION_PARTIALLY_DISPENSED]:
+    NOTIFICATION_CATEGORIES.PRESCRIPTIONS,
+  [NOTIFICATION_TYPES.PRESCRIPTION_FULLY_DISPENSED]:
+    NOTIFICATION_CATEGORIES.PRESCRIPTIONS,
+  [NOTIFICATION_TYPES.LOW_STOCK_ALERT]: NOTIFICATION_CATEGORIES.PHARMACY,
+  [NOTIFICATION_TYPES.LOW_STOCK_RESOLVED]: NOTIFICATION_CATEGORIES.PHARMACY,
+  [NOTIFICATION_TYPES.NEAR_EXPIRY_BATCH]: NOTIFICATION_CATEGORIES.PHARMACY,
+  [NOTIFICATION_TYPES.EXPIRED_BATCH]: NOTIFICATION_CATEGORIES.PHARMACY,
+  [NOTIFICATION_TYPES.STAFF_TASK_ASSIGNED]:
+    NOTIFICATION_CATEGORIES.STAFF_TASKS,
+  [NOTIFICATION_TYPES.STAFF_TASK_REASSIGNED]:
+    NOTIFICATION_CATEGORIES.STAFF_TASKS,
+});
+
+export const getNotificationCategory = (type) =>
+  NOTIFICATION_TYPE_CATEGORY[type] || NOTIFICATION_CATEGORIES.ADMINISTRATIVE;
+
+export const DEFAULT_CLINIC_PROFILE = Object.freeze({
+  name: "ClinicFlow AI Clinic",
+  legalName: "",
+  description: "",
+  about: "",
+  registrationNumber: "",
+  email: "",
+  phone: "",
+  alternatePhone: "",
+  website: "",
+  logoUrl: "",
+  timezone: DEFAULT_CLINIC_TIMEZONE,
+  address: Object.freeze({
+    line1: "",
+    line2: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    country: "India",
+  }),
+});
+
+export const getDefaultClinicConfiguration = () => ({
+  profile: {
+    ...DEFAULT_CLINIC_PROFILE,
+    address: { ...DEFAULT_CLINIC_PROFILE.address },
+  },
+  operatingHours: {
+    configured: false,
+    days: DEFAULT_OPERATING_DAYS.map((day) => ({
+      ...day,
+      breaks: day.breaks.map((interval) => ({ ...interval })),
+    })),
+  },
+  departments: {
+    disabledClinicalDepartments: [],
+    disabledOperationalDepartments: [],
+  },
+  appointmentSettings: { ...DEFAULT_APPOINTMENT_SETTINGS },
+  notificationSettings: { ...DEFAULT_NOTIFICATION_SETTINGS },
+});

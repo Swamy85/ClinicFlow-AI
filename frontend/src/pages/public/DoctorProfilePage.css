@@ -1,0 +1,577 @@
+
+/* =========================================
+   CLINICFLOW AI — DOCTOR PROFILE PAGE
+========================================= */
+
+.doctor-profile-page {
+  color: var(--color-text-primary);
+  background: #FFFFFF;
+}
+
+.doctor-profile-container {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.doctor-profile-breadcrumb {
+  padding: 18px 0;
+
+  background: rgba(244, 248, 252, 0.6);
+  border-bottom: 1px solid rgba(16, 42, 67, 0.07);
+}
+
+.doctor-profile-breadcrumb .doctor-profile-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.83rem;
+}
+
+.doctor-profile-breadcrumb a {
+  color: var(--color-brand-teal-dark);
+
+  text-decoration: none;
+
+  transition: color var(--transition-normal);
+}
+
+.doctor-profile-breadcrumb a:hover {
+  color: var(--color-brand-navy);
+}
+
+.doctor-profile-breadcrumb span:last-child {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.doctor-profile-hero {
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(2.75rem, 4vw, 3.75rem) 0;
+
+  background:
+    radial-gradient(680px 420px at 84% 0%, rgba(34, 199, 214, 0.15), transparent 62%),
+    radial-gradient(600px 400px at 8% 20%, rgba(59, 130, 246, 0.1), transparent 62%),
+    radial-gradient(480px 340px at 55% 115%, rgba(167, 139, 250, 0.1), transparent 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5FAFD 70%, #EFF6FB 100%);
+}
+
+.doctor-profile-main {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 4vw, 38px);
+}
+
+.doctor-profile-avatar {
+  display: grid;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: #FFFFFF;
+  background:
+    radial-gradient(120px 120px at 30% 20%, rgba(34, 199, 214, 0.55), transparent 70%),
+    linear-gradient(145deg, #087E8B, #102A43);
+
+  border: 6px solid #FFFFFF;
+  border-radius: 50%;
+
+  font-family: var(--font-heading);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+
+  box-shadow:
+    0 0 0 4px rgba(8, 126, 139, 0.12),
+    0 18px 42px rgba(16, 42, 67, 0.2);
+}
+
+.doctor-profile-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 13px;
+
+  color: var(--color-brand-teal-dark);
+  background: rgba(8, 126, 139, 0.09);
+
+  border: 1px solid rgba(8, 126, 139, 0.16);
+  border-radius: var(--radius-pill);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doctor-profile-intro h1 {
+  margin: 15px 0 8px;
+
+  color: var(--color-text-primary);
+
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.doctor-profile-intro > p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 1rem;
+}
+
+.doctor-profile-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+
+  margin-top: 22px;
+}
+
+.doctor-profile-highlights span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.875rem;
+}
+
+.doctor-profile-highlights svg {
+  color: var(--color-brand-teal);
+}
+
+.doctor-profile-demo-label {
+  display: inline-block;
+
+  margin-top: 20px;
+  padding: 6px 12px;
+
+  color: #92400E;
+  background: rgba(254, 243, 199, 0.7);
+
+  border: 1px solid rgba(217, 119, 6, 0.18);
+  border-radius: var(--radius-pill);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.doctor-profile-content {
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(2.75rem, 4vw, 3.75rem) 0;
+
+  background:
+    radial-gradient(600px 380px at 94% 0%, rgba(34, 199, 214, 0.06), transparent 65%),
+    #FFFFFF;
+}
+
+.doctor-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: clamp(36px, 5vw, 54px);
+}
+
+.doctor-profile-details {
+  display: grid;
+  gap: 18px;
+}
+
+.doctor-detail-section {
+  position: relative;
+
+  padding: 26px 28px;
+
+  background: linear-gradient(165deg, #FFFFFF 45%, rgba(244, 248, 252, 0.75) 100%);
+  border: 1px solid rgba(16, 42, 67, 0.07);
+  border-radius: 20px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.03),
+    0 8px 22px rgba(16, 42, 67, 0.04);
+}
+
+.doctor-detail-section::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 0;
+
+  width: 3px;
+
+  background: var(--gradient-brand);
+  border-radius: 0 3px 3px 0;
+}
+
+.doctor-detail-section:nth-child(2)::before {
+  background: var(--gradient-blue);
+}
+
+.doctor-detail-section:nth-child(3)::before {
+  background: var(--gradient-lavender);
+}
+
+.doctor-detail-section:nth-child(4)::before {
+  background: var(--gradient-peach);
+}
+
+.doctor-detail-section h2 {
+  margin-bottom: 14px;
+
+  color: var(--color-text-primary);
+
+  font-size: 1.28rem;
+  letter-spacing: -0.025em;
+}
+
+.doctor-detail-section > p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.85;
+}
+
+.doctor-detail-list {
+  display: grid;
+  gap: 13px;
+
+  padding: 0;
+  list-style: none;
+}
+
+.doctor-detail-list li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.925rem;
+}
+
+.doctor-detail-list svg {
+  flex-shrink: 0;
+  color: var(--color-brand-teal);
+}
+
+.doctor-language-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.doctor-language-list span {
+  padding: 8px 15px;
+
+  color: var(--color-brand-teal-dark);
+  background: rgba(8, 126, 139, 0.07);
+
+  border: 1px solid rgba(8, 126, 139, 0.12);
+  border-radius: var(--radius-pill);
+
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* =========================================
+   BOOKING CARD
+========================================= */
+
+.doctor-booking-card {
+  position: sticky;
+  top: calc(var(--navbar-height) + 24px);
+
+  padding: 28px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(300px 180px at 100% 0%, rgba(34, 199, 214, 0.1), transparent 70%),
+    #FFFFFF;
+
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  border-radius: 22px;
+
+  box-shadow:
+    0 2px 6px rgba(16, 42, 67, 0.04),
+    0 22px 50px rgba(16, 42, 67, 0.1);
+}
+
+.booking-card-label {
+  display: inline-block;
+
+  color: var(--color-brand-teal-dark);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.booking-fee {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  margin-top: 16px;
+
+  color: var(--color-brand-navy);
+}
+
+.booking-fee svg {
+  color: var(--color-brand-teal);
+}
+
+.booking-fee strong {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.doctor-booking-card > p {
+  margin-top: 7px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.82rem;
+}
+
+.booking-divider {
+  height: 1px;
+  margin: 22px 0;
+
+  background: rgba(16, 42, 67, 0.08);
+}
+
+.booking-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  margin-bottom: 16px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.booking-detail svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-brand-teal);
+}
+
+.doctor-booking-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 50px;
+  margin-top: 24px;
+  padding: 0 18px;
+
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #94A3B8, #7E8FA3);
+
+  border: none;
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: not-allowed;
+
+  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.12);
+}
+
+.booking-disclaimer {
+  margin-top: 15px;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.back-to-doctors {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 42px;
+
+  color: var(--color-brand-teal-dark);
+
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: gap var(--transition-normal), color var(--transition-normal);
+}
+
+.back-to-doctors:hover {
+  gap: 14px;
+  color: var(--color-brand-navy);
+}
+
+/* =========================================
+   NOT FOUND
+========================================= */
+
+.doctor-not-found {
+  display: flex;
+  min-height: 55vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.doctor-not-found > svg {
+  color: var(--color-brand-teal);
+}
+
+.doctor-not-found h1 {
+  margin: 20px 0 10px;
+
+  color: var(--color-text-primary);
+
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+}
+
+.doctor-not-found p {
+  max-width: 460px;
+  margin-bottom: 25px;
+
+  color: var(--color-text-secondary);
+}
+
+.doctor-not-found a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 0 20px;
+
+  color: #FFFFFF;
+  background: var(--gradient-brand);
+
+  border-radius: var(--radius-pill);
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: var(--shadow-teal);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.doctor-not-found a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(8, 126, 139, 0.28);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .doctor-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .doctor-booking-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .doctor-profile-hero {
+    padding: 2.75rem 0;
+  }
+
+  .doctor-profile-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .doctor-profile-avatar {
+    width: 106px;
+    height: 106px;
+
+    font-size: 2rem;
+  }
+
+  .doctor-profile-highlights {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .doctor-profile-content {
+    padding: 3.25rem 0;
+  }
+
+  .doctor-detail-section {
+    padding: 22px 22px;
+    border-radius: 18px;
+  }
+
+  .doctor-detail-section::before {
+    top: 22px;
+    bottom: 22px;
+  }
+
+  .doctor-booking-card {
+    padding: 23px;
+    border-radius: 20px;
+  }
+
+  .back-to-doctors {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-profile-breadcrumb a,
+  .back-to-doctors,
+  .doctor-not-found a {
+    transition: none;
+  }
+}

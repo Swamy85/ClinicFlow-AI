@@ -1,0 +1,564 @@
+
+/* =========================================
+   CLINICFLOW AI — UI UTILITIES
+   Layout, typography & shared primitives
+========================================= */
+
+/* =========================================
+   1. CONTAINER SYSTEM
+========================================= */
+
+.container {
+  width: min(calc(100% - 40px), var(--container-xl));
+  margin-inline: auto;
+}
+
+.container-wide {
+  width: min(calc(100% - 40px), var(--container-2xl));
+  margin-inline: auto;
+}
+
+.container-small {
+  width: min(calc(100% - 40px), var(--container-md));
+  margin-inline: auto;
+}
+
+.container-fluid {
+  width: min(calc(100% - 40px), var(--container-wide));
+  margin-inline: auto;
+}
+
+/* =========================================
+   2. SECTION SPACING
+========================================= */
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+.section-sm {
+  padding-block: var(--section-spacing-sm);
+}
+
+.section-lg {
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.section-compact {
+  padding-block: var(--space-12);
+}
+
+/* =========================================
+   3. SECTION HEADINGS
+========================================= */
+
+.section-header {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: var(--space-5);
+  padding: 7px 15px 7px 12px;
+
+  color: var(--color-brand-teal-dark);
+  background: rgba(8, 126, 139, 0.08);
+  border: 1px solid rgba(8, 126, 139, 0.14);
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 0 3px rgba(34, 199, 214, 0.18);
+}
+
+.section-title {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+}
+
+.section-description {
+  max-width: 620px;
+  margin-inline: auto;
+
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+/* Gradient text helper */
+.text-gradient {
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* =========================================
+   4. BUTTON FOUNDATION
+========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  letter-spacing: 0.005em;
+
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   5. BUTTON VARIANTS
+========================================= */
+
+.btn-primary {
+  color: var(--color-text-inverse);
+  background: var(--gradient-brand);
+  background-size: 140% 140%;
+  border-color: transparent;
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: var(--color-text-inverse);
+  background-position: 100% 50%;
+  box-shadow:
+    0 14px 32px rgba(8, 126, 139, 0.28),
+    0 3px 8px rgba(8, 126, 139, 0.16);
+}
+
+.btn-secondary {
+  color: var(--color-text-inverse);
+  background: var(--color-brand-navy);
+  border-color: var(--color-brand-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-brand-navy-dark);
+  border-color: var(--color-brand-navy-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  color: var(--color-brand-teal-dark);
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(8, 126, 139, 0.35);
+}
+
+.btn-outline:hover:not(:disabled) {
+  color: var(--color-text-inverse);
+  background: var(--color-brand-teal);
+  border-color: var(--color-brand-teal);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-light {
+  color: var(--color-brand-teal-dark);
+  background-color: var(--color-brand-teal-light);
+  border-color: rgba(8, 126, 139, 0.12);
+}
+
+.btn-light:hover:not(:disabled) {
+  background-color: #D5ECEE;
+}
+
+.btn-white {
+  color: var(--color-brand-navy);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.btn-white:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   6. BUTTON SIZES
+========================================= */
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0.55rem 1.05rem;
+  font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 0.95rem 2rem;
+  font-size: var(--font-size-base);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* =========================================
+   7. CARD FOUNDATION
+========================================= */
+
+.card {
+  position: relative;
+  padding: var(--space-6);
+
+  background-color: var(--color-surface);
+  border: 1px solid rgba(16, 42, 67, 0.07);
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-card);
+}
+
+.card-hover {
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-normal);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(8, 126, 139, 0.22);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   8. FLEX UTILITIES
+========================================= */
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: var(--space-2);
+}
+
+.gap-3 {
+  gap: var(--space-3);
+}
+
+.gap-4 {
+  gap: var(--space-4);
+}
+
+.gap-6 {
+  gap: var(--space-6);
+}
+
+.gap-8 {
+  gap: var(--space-8);
+}
+
+/* =========================================
+   9. GRID UTILITIES
+========================================= */
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-auto {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), 1fr)
+  );
+}
+
+.grid-auto-sm {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 180px), 1fr)
+  );
+}
+
+/* =========================================
+   10. TEXT UTILITIES
+========================================= */
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-brand {
+  color: var(--color-primary);
+}
+
+.text-white {
+  color: var(--color-text-inverse);
+}
+
+.text-heading {
+  font-family: var(--font-heading);
+}
+
+.text-body {
+  font-family: var(--font-body);
+}
+
+/* =========================================
+   11. SPACING UTILITIES
+========================================= */
+
+.mt-2 {
+  margin-top: var(--space-2);
+}
+
+.mt-4 {
+  margin-top: var(--space-4);
+}
+
+.mt-6 {
+  margin-top: var(--space-6);
+}
+
+.mt-8 {
+  margin-top: var(--space-8);
+}
+
+.mb-2 {
+  margin-bottom: var(--space-2);
+}
+
+.mb-4 {
+  margin-bottom: var(--space-4);
+}
+
+.mb-6 {
+  margin-bottom: var(--space-6);
+}
+
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+
+/* =========================================
+   12. VISIBILITY UTILITIES
+========================================= */
+
+.hidden {
+  display: none !important;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+/* =========================================
+   13. RESPONSIVE UTILITIES
+========================================= */
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container,
+  .container-wide,
+  .container-small,
+  .container-fluid {
+    width: min(calc(100% - 32px), var(--container-xl));
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .section-lg {
+    padding-block: var(--space-16);
+  }
+
+  .section-description {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .container-wide,
+  .container-small,
+  .container-fluid {
+    width: calc(100% - 32px);
+  }
+
+  .btn-lg {
+    min-height: 50px;
+    padding-inline: 1.25rem;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+}

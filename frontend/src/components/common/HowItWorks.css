@@ -1,0 +1,468 @@
+
+/* =========================================
+   CLINICFLOW AI — HOW IT WORKS
+========================================= */
+
+.how-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(2.75rem, 4vw, 3.75rem) 0;
+
+  background:
+    radial-gradient(600px 380px at 88% 0%, rgba(167, 139, 250, 0.1), transparent 65%),
+    radial-gradient(560px 360px at 4% 100%, rgba(34, 199, 214, 0.1), transparent 65%),
+    linear-gradient(180deg, #F6FAFD 0%, #F1F7FB 100%);
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.how-heading {
+  max-width: 700px;
+  margin: 0 auto clamp(2.5rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.how-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 18px;
+  padding: 7px 15px;
+
+  color: var(--color-brand-teal-dark);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(8, 126, 139, 0.14);
+  border-radius: var(--radius-pill);
+
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.how-heading h2 {
+  margin: 0 0 16px;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.8vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.how-heading h2 span {
+  background: linear-gradient(100deg, #087E8B 0%, #12A3B3 50%, #22C7D6 85%, #3B82F6 125%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.how-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+
+  color: var(--color-text-secondary);
+
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   STEPS
+========================================= */
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-step {
+  position: relative;
+
+  min-width: 0;
+  min-height: 268px;
+  padding: 24px 22px;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 42, 67, 0.07);
+  border-radius: 22px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.03),
+    0 10px 26px rgba(16, 42, 67, 0.045);
+
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-smooth);
+}
+
+/* Top accent */
+.how-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+
+  height: 3px;
+
+  background: var(--gradient-brand);
+
+  transform: scaleX(0.2);
+  transform-origin: left;
+
+  transition: transform var(--transition-smooth);
+}
+
+.how-step:nth-child(2)::before {
+  background: var(--gradient-blue);
+}
+
+.how-step:nth-child(3)::before {
+  background: var(--gradient-lavender);
+}
+
+.how-step:nth-child(4)::before {
+  background: var(--gradient-peach);
+}
+
+.how-step:hover {
+  transform: translateY(-6px);
+  border-color: rgba(8, 126, 139, 0.22);
+
+  box-shadow:
+    0 2px 6px rgba(8, 126, 139, 0.05),
+    0 20px 44px rgba(16, 42, 67, 0.1);
+}
+
+.how-step:hover::before {
+  transform: scaleX(1);
+}
+
+.how-step-visual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  margin-bottom: 24px;
+}
+
+/* Large ghost step number */
+.how-step-number {
+  position: absolute;
+  z-index: 0;
+  top: -14px;
+  right: -2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: rgba(16, 42, 67, 0.07);
+
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+
+  transition: color var(--transition-normal);
+}
+
+.how-step:hover .how-step-number {
+  color: rgba(8, 126, 139, 0.12);
+}
+
+.how-step-icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+
+  color: #FFFFFF;
+  background: var(--gradient-brand);
+
+  border-radius: 17px;
+
+  box-shadow: 0 8px 18px rgba(8, 126, 139, 0.22);
+
+  transition:
+    transform var(--transition-bounce),
+    box-shadow var(--transition-normal);
+}
+
+.how-step:nth-child(2) .how-step-icon {
+  background: var(--gradient-blue);
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.22);
+}
+
+.how-step:nth-child(3) .how-step-icon {
+  background: var(--gradient-lavender);
+  box-shadow: 0 8px 18px rgba(124, 107, 240, 0.24);
+}
+
+.how-step:nth-child(4) .how-step-icon {
+  background: var(--gradient-peach);
+  box-shadow: 0 8px 18px rgba(255, 138, 128, 0.26);
+}
+
+.how-step:hover .how-step-icon {
+  transform: translateY(-3px) rotate(-5deg);
+}
+
+.how-step h3 {
+  margin: 0 0 9px;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.how-step p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+/* Connector arrow between cards */
+.how-step-connector {
+  position: absolute;
+  z-index: 2;
+  top: 40px;
+  right: -24px;
+
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-brand-teal);
+
+  background: #FFFFFF;
+  border: 1px solid rgba(8, 126, 139, 0.18);
+  border-radius: 50%;
+
+  box-shadow: 0 3px 10px rgba(16, 42, 67, 0.07);
+}
+
+/* =========================================
+   CTA
+========================================= */
+
+.how-cta {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-top: clamp(2.5rem, 4vw, 3.25rem);
+  padding: 30px 34px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(400px 200px at 92% -30%, rgba(34, 199, 214, 0.34), transparent 70%),
+    radial-gradient(340px 200px at 4% 130%, rgba(167, 139, 250, 0.24), transparent 70%),
+    linear-gradient(115deg, #0B1F33 0%, #102A43 55%, #0A3B46 100%);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+
+  box-shadow:
+    0 2px 6px rgba(16, 42, 67, 0.1),
+    0 22px 48px rgba(16, 42, 67, 0.2);
+}
+
+.how-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+
+  mask-image: radial-gradient(ellipse 60% 120% at 85% 50%, #000, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 120% at 85% 50%, #000, transparent 72%);
+
+  pointer-events: none;
+}
+
+.how-cta h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 6px;
+
+  color: #FFFFFF;
+
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.how-cta p {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  color: rgba(226, 240, 246, 0.78);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.how-cta a {
+  position: relative;
+  z-index: 1;
+
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+  padding: 0 21px;
+
+  color: #FFFFFF;
+  background: var(--gradient-brand);
+  background-size: 150% 150%;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 8px 20px rgba(8, 126, 139, 0.32);
+
+  transition:
+    background-position var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.how-cta a:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(8, 126, 139, 0.4);
+}
+
+.how-cta a:focus-visible {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .how-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .how-step {
+    min-height: 245px;
+  }
+
+  .how-step-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .how-heading {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .how-heading h2 {
+    font-size: 1.9rem;
+    letter-spacing: -0.035em;
+  }
+
+  .how-heading p {
+    margin-left: 0;
+  }
+
+  .how-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .how-step {
+    min-height: 0;
+    padding: 21px;
+    border-radius: 19px;
+  }
+
+  .how-step-visual {
+    margin-bottom: 20px;
+  }
+
+  .how-step-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+
+  .how-step-number {
+    top: -10px;
+    font-size: 44px;
+  }
+
+  .how-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .how-cta a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-step,
+  .how-step-icon,
+  .how-step-number,
+  .how-cta a {
+    transition: none;
+  }
+}

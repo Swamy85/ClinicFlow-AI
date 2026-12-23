@@ -1,0 +1,472 @@
+
+/* =========================================
+   CLINICFLOW AI — 2026 DESIGN SYSTEM
+   Global tokens, typography & foundations
+========================================= */
+
+/* =========================================
+   1. BRAND & SEMANTIC COLOR TOKENS
+========================================= */
+
+:root {
+  /* Core brand palette */
+  --color-brand-navy: #102A43;
+  --color-brand-navy-dark: #0B1F33;
+  --color-brand-navy-light: #243F58;
+  --color-brand-teal: #087E8B;
+  --color-brand-teal-dark: #06616B;
+  --color-brand-teal-deep: #044A52;
+  --color-brand-teal-light: #E6F5F6;
+  --color-brand-sky: #38BDF8;
+  --color-brand-sky-light: #EAF7FE;
+
+  /* Expressive supporting palette */
+  --color-cyan: #22C7D6;
+  --color-cyan-light: #E0FAFC;
+  --color-blue: #3B82F6;
+  --color-blue-light: #E8F1FE;
+  --color-lavender: #A78BFA;
+  --color-purple-soft: #EDE9FE;
+  --color-mint: #A7F3D0;
+  --color-mint-light: #ECFDF5;
+  --color-coral: #FF8A80;
+  --color-peach: #FFF0E6;
+  --color-cloud: #F4F8FC;
+
+  /* Aliases used across legacy component styles */
+  --color-brand-primary: var(--color-brand-teal);
+  --color-brand-primary-dark: var(--color-brand-teal-dark);
+  --color-brand-accent: var(--color-cyan);
+  --color-bg-secondary: var(--color-cloud);
+
+  /* Primary actions */
+  --color-primary: var(--color-brand-teal);
+  --color-primary-hover: var(--color-brand-teal-dark);
+  --color-primary-active: #054F57;
+  --color-primary-light: var(--color-brand-teal-light);
+
+  /* Secondary & accents */
+  --color-secondary: var(--color-brand-navy);
+  --color-accent: var(--color-cyan);
+  --color-accent-light: var(--color-cyan-light);
+
+  /* Backgrounds */
+  --color-background: #F4F8FC;
+  --color-background-alt: #EDF3F8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F7FAFC;
+  --color-surface-hover: #F0F6FA;
+
+  /* Text */
+  --color-text-primary: var(--color-brand-navy);
+  --color-text-secondary: #5A6B80;
+  --color-text-muted: #8A99AB;
+  --color-text-inverse: #FFFFFF;
+  --color-text: var(--color-text-primary);
+
+  /* Borders */
+  --color-border: #E2E8F0;
+  --color-border-light: #EDF2F7;
+  --color-border-strong: #CBD5E1;
+  --color-border-brand: rgba(8, 126, 139, 0.18);
+
+  /* Status */
+  --color-success: #16A34A;
+  --color-success-light: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-light: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-light: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-light: #DBEAFE;
+
+  /* Overlays */
+  --color-overlay: rgba(16, 42, 67, 0.55);
+  --color-overlay-light: rgba(16, 42, 67, 0.08);
+
+  /* Signature gradients */
+  --gradient-brand: linear-gradient(135deg, #087E8B 0%, #0E9AA7 55%, #22C7D6 100%);
+  --gradient-brand-deep: linear-gradient(135deg, #044A52 0%, #087E8B 55%, #0E9AA7 100%);
+  --gradient-heading: linear-gradient(105deg, #087E8B 0%, #22C7D6 55%, #3B82F6 100%);
+  --gradient-blue: linear-gradient(135deg, #3B82F6 0%, #38BDF8 100%);
+  --gradient-lavender: linear-gradient(135deg, #7C6BF0 0%, #A78BFA 55%, #C4B5FD 100%);
+  --gradient-peach: linear-gradient(135deg, #FF8A80 0%, #FFB199 100%);
+  --gradient-mint: linear-gradient(135deg, #0E9AA7 0%, #34D399 100%);
+  --gradient-dark: linear-gradient(135deg, #0B1F33 0%, #102A43 45%, #0A4A52 100%);
+  --gradient-cloud: linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 60%, #EEF5FA 100%);
+  --gradient-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+
+  /* =========================================
+     2. TYPOGRAPHY SYSTEM
+  ========================================= */
+
+  --font-heading: "Sora", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+
+  --font-size-display: clamp(2.5rem, 5.5vw, 4.5rem);
+  --font-size-section: clamp(1.9rem, 3.8vw, 3.05rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight: 1.1;
+  --line-height-heading: 1.2;
+  --line-height-normal: 1.55;
+  --line-height-relaxed: 1.8;
+
+  --letter-spacing-tight: -0.035em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.06em;
+
+  /* =========================================
+     3. SPACING SYSTEM
+  ========================================= */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+
+  --section-spacing: clamp(4.25rem, 8vw, 7rem);
+  --section-spacing-sm: clamp(3rem, 5vw, 4.5rem);
+
+  /* =========================================
+     4. BORDER RADIUS
+  ========================================= */
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+  --radius-full: 9999px;
+
+  /* =========================================
+     5. SHADOW SYSTEM
+  ========================================= */
+
+  --shadow-xs: 0 1px 2px rgba(16, 42, 67, 0.04);
+
+  --shadow-sm:
+    0 1px 2px rgba(16, 42, 67, 0.04),
+    0 4px 12px rgba(16, 42, 67, 0.05);
+
+  --shadow-md:
+    0 2px 4px rgba(16, 42, 67, 0.03),
+    0 10px 26px rgba(16, 42, 67, 0.07);
+
+  --shadow-lg:
+    0 4px 8px rgba(16, 42, 67, 0.04),
+    0 20px 48px rgba(16, 42, 67, 0.1);
+
+  --shadow-xl:
+    0 8px 16px rgba(16, 42, 67, 0.05),
+    0 32px 70px rgba(16, 42, 67, 0.14);
+
+  --shadow-card:
+    0 1px 2px rgba(16, 42, 67, 0.04),
+    0 12px 32px rgba(16, 42, 67, 0.06);
+
+  --shadow-card-hover:
+    0 2px 6px rgba(8, 126, 139, 0.06),
+    0 24px 52px rgba(16, 42, 67, 0.13);
+
+  --shadow-teal:
+    0 10px 24px rgba(8, 126, 139, 0.22),
+    0 2px 6px rgba(8, 126, 139, 0.12);
+
+  --shadow-focus:
+    0 0 0 4px rgba(34, 199, 214, 0.24);
+
+  /* =========================================
+     6. LAYOUT SYSTEM
+  ========================================= */
+
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1200px;
+  --container-2xl: 1320px;
+  --container-wide: 1440px;
+
+  --navbar-height: 80px;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* =========================================
+     7. TRANSITIONS & ANIMATION
+  ========================================= */
+
+  --transition-fast: 160ms ease;
+  --transition-normal: 260ms ease;
+  --transition-slow: 420ms ease;
+  --transition-smooth: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-bounce: 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* =========================================
+     8. Z-INDEX SYSTEM
+  ========================================= */
+
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-navbar: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* =========================================
+   9. GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+/* =========================================
+   10. TYPOGRAPHY DEFAULTS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 5vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+picture,
+video,
+svg {
+  max-width: 100%;
+}
+
+img,
+picture,
+video {
+  display: block;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* =========================================
+   11. GLOBAL INTERACTION FOUNDATIONS
+========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+::selection {
+  color: #FFFFFF;
+  background-color: #087E8B;
+}
+
+/* Custom scrollbar */
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #A9C3D6 #F4F8FC;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F8FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9FB9CC, #7E9DB5);
+  border: 3px solid #F4F8FC;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #087E8B, #22C7D6);
+}
+
+/* =========================================
+   13. RESPONSIVE FOUNDATIONS
+========================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --navbar-height: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 68px;
+    --radius-card: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 1rem;
+  }
+
+  body {
+    font-size: 0.9688rem;
+  }
+}
+
+/* =========================================
+   14. ACCESSIBILITY FALLBACKS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-eyebrow,
+  .about-eyebrow,
+  .services-eyebrow,
+  .specialties-eyebrow,
+  .doctors-eyebrow,
+  .how-eyebrow,
+  .features-eyebrow,
+  .testimonials-eyebrow,
+  .faq-eyebrow,
+  .contact-eyebrow {
+    border: 1px solid CanvasText;
+  }
+}

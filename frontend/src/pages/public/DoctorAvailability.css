@@ -1,0 +1,92 @@
+.doctor-availability {
+  margin-top: 30px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fff 45%, #f4faf8 100%);
+  box-shadow: 0 8px 25px rgba(16, 42, 67, 0.05);
+}
+
+.doctor-availability-heading,
+.doctor-availability-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doctor-availability-heading > svg { color: var(--color-brand-teal); }
+.doctor-availability-kicker { color: var(--color-brand-teal-dark); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.doctor-availability-heading h2 { margin: 7px 0; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.doctor-availability-heading p { margin: 0; color: var(--color-text-secondary); }
+
+.doctor-availability-datebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.doctor-availability-datebar > button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d8e8e1;
+  border-radius: 12px;
+  color: var(--color-brand-teal-dark);
+  background: #fff;
+  cursor: pointer;
+}
+
+.doctor-availability-datebar > button:disabled { opacity: .42; cursor: not-allowed; }
+.doctor-availability-date-label { display: grid; gap: 5px; color: var(--color-text-muted); font-size: .76rem; font-weight: 650; }
+.doctor-availability-date-label input { min-height: 42px; padding: 7px 11px; border: 1px solid #d8e8e1; border-radius: 10px; color: var(--color-text-primary); background: white; font: inherit; }
+.doctor-availability-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 15px 0 25px; color: var(--color-text-muted); font-size: .78rem; text-align: center; }
+.doctor-availability-result-heading { margin-bottom: 14px; }
+.doctor-availability-result-heading h3 { margin: 0; font-size: 1rem; }
+.doctor-day-status { display: inline-flex; padding: 5px 10px; border-radius: 99px; font-size: .72rem; font-weight: 750; }
+.doctor-day-status.is-available { color: #08734f; background: #ddf7eb; }
+.doctor-day-status.is-unavailable { color: #8a4d18; background: #fff2dc; }
+.doctor-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.doctor-slot { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #cce5d9; border-radius: 11px; color: #08734f; background: white; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.doctor-slot:hover, .doctor-slot.is-selected { border-color: #087e5f; color: white; background: #087e5f; }
+.doctor-slot-selection { margin: 14px 0 0; color: var(--color-text-muted); font-size: .82rem; }
+.doctor-availability-state { min-height: 125px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; border-radius: 14px; background: #f5faf7; text-align: center; }
+.doctor-availability-state h3, .doctor-availability-state p { margin: 0; }
+.doctor-availability-state p { color: var(--color-text-secondary); font-size: .88rem; }
+.doctor-booking-review { display: grid; gap: 14px; margin-top: 20px; padding: 20px; border: 1px solid #cce5d9; border-radius: 15px; background: #f8fcfa; }
+.doctor-booking-review h3 { margin: 0; }
+.doctor-booking-review dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.doctor-booking-review dl div { display: grid; gap: 4px; }
+.doctor-booking-review dt, .doctor-booking-field > span { color: var(--color-text-muted); font-size: .76rem; font-weight: 700; }
+.doctor-booking-review dd { margin: 0; color: var(--color-text-primary); font-weight: 700; }
+.doctor-booking-field { display: grid; gap: 7px; }
+.doctor-booking-field select, .doctor-booking-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cce5d9; border-radius: 10px; color: var(--color-text-primary); background: #fff; font: inherit; }
+.doctor-booking-field textarea { resize: vertical; }
+.doctor-booking-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.doctor-booking-actions button { min-height: 42px; padding: 9px 14px; border: 0; border-radius: 10px; font: inherit; font-weight: 750; cursor: pointer; }
+.doctor-booking-confirm { color: #fff; background: var(--color-brand-teal-dark); }
+.doctor-booking-back { color: #08734f; background: #e8f5ee; }
+.doctor-booking-actions button:disabled { opacity: .6; cursor: wait; }
+.doctor-booking-error { margin: 16px 0; padding: 12px 14px; border: 1px solid #f1c2bd; border-radius: 10px; color: #9b302a; background: #fff5f3; }
+.doctor-booking-error a { margin-left: 6px; color: inherit; font-weight: 750; }
+.doctor-booking-success { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding: 18px; border: 1px solid #a8dfc0; border-radius: 14px; color: #075b3c; background: #edfbf2; }
+.doctor-booking-success > svg { flex: 0 0 auto; }
+.doctor-booking-success h3, .doctor-booking-success p { margin: 0 0 7px; }
+.doctor-booking-success a { color: #075b3c; font-weight: 750; }
+.doctor-availability-state a, .doctor-availability-state button { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 9px 13px; border: 0; border-radius: 9px; color: white; background: var(--color-brand-teal-dark); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.doctor-availability-spinner { width: 24px; height: 24px; border: 3px solid #d8eee4; border-top-color: #087e5f; border-radius: 50%; animation: doctor-availability-spin .75s linear infinite; }
+@keyframes doctor-availability-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 520px) {
+  .doctor-availability { padding: 20px 15px; }
+  .doctor-availability-meta { align-items: center; flex-direction: column; gap: 5px; }
+  .doctor-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-slot { transition: none; }
+  .doctor-availability-spinner { animation-duration: 1.5s; }
+}

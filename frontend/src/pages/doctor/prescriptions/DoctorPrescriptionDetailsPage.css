@@ -1,0 +1,646 @@
+.doctor-prescription-details {
+  --rx-detail-emerald: #064e3b;
+  --rx-detail-green: #10b981;
+  --rx-detail-mint: #d1fae5;
+  --rx-detail-text: #172b27;
+  --rx-detail-muted: #71817c;
+  --rx-detail-border: #e7eeea;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.doctor-prescription-details * {
+  box-sizing: border-box;
+}
+
+.doctor-prescription-details__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.doctor-prescription-details__back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doctor-prescription-details__back {
+  min-height: 32px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--rx-detail-border);
+  color: #2a5c4b;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.doctor-prescription-details__back:hover {
+  background: #f2faf5;
+}
+
+.doctor-prescription-details__intro {
+  padding: 4px 2px 2px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doctor-prescription-details__eyebrow {
+  color: #12815d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.35px;
+}
+
+.doctor-prescription-details__intro h2 {
+  margin: 5px 0;
+  color: #182c27;
+  font-size: clamp(23px, 2.4vw, 30px);
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__intro p {
+  max-width: 780px;
+  margin: 0;
+  color: #74827d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.doctor-prescription-details__button {
+  min-height: 34px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.doctor-prescription-details__button.is-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #064e3b, #0d7a57);
+  border-color: #0b6a4e;
+}
+
+.doctor-prescription-details__button.is-secondary {
+  color: #235a48;
+  background: #fff;
+  border-color: var(--rx-detail-border);
+}
+
+.doctor-prescription-details__button:hover:not(:disabled) {
+  filter: brightness(0.98);
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.09);
+}
+
+.doctor-prescription-details__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.doctor-prescription-details__button:focus-visible,
+.doctor-prescription-details__back:focus-visible,
+.doctor-prescription-details__record-link:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+}
+
+.doctor-prescription-details__notice {
+  margin: 0;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.doctor-prescription-details__notice.is-error {
+  color: #8c3127;
+  background: #fff2f0;
+  border: 1px solid #f2d4cf;
+}
+
+.doctor-prescription-details__notice.is-success {
+  color: #086747;
+  background: #edf9f2;
+  border: 1px solid #c5f1dc;
+}
+
+.doctor-prescription-details__overview {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+  border-radius: 17px;
+  border: 1px solid var(--rx-detail-border);
+  background: linear-gradient(135deg, #ffffff, #f4fbf7);
+  box-shadow: 0 12px 34px rgba(24, 60, 48, 0.04);
+}
+
+.doctor-prescription-details__overview-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.doctor-prescription-details__overview-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: #075c44;
+  background: linear-gradient(145deg, #d1fae5, #effcf5);
+  border: 1px solid #c8f0dc;
+}
+
+.doctor-prescription-details__overview-label {
+  color: #8a9b94;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.doctor-prescription-details__overview h3 {
+  margin: 3px 0 0;
+  color: #172b27;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__badges {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.doctor-prescription-details__status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.doctor-prescription-details__status.is-draft,
+.doctor-prescription-details__status.is-pending {
+  color: #8a5b09;
+  background: #fff7e5;
+  border: 1px solid #f8e5b5;
+}
+
+.doctor-prescription-details__status.is-active,
+.doctor-prescription-details__status.is-completed {
+  color: #086747;
+  background: #e7faf0;
+  border: 1px solid #c5f1dc;
+}
+
+.doctor-prescription-details__status.is-cancelled,
+.doctor-prescription-details__status.is-withheld {
+  color: #6d7470;
+  background: #f2f5f3;
+  border: 1px solid #e2e8e4;
+}
+
+.doctor-prescription-details__status.is-expired {
+  color: #8c3127;
+  background: #fff0ed;
+  border: 1px solid #f6d5ce;
+}
+
+.doctor-prescription-details__flag {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.doctor-prescription-details__flag.is-final,
+.doctor-prescription-details__flag.is-released {
+  color: #086747;
+  background: #e7faf0;
+  border: 1px solid #c5f1dc;
+}
+
+.doctor-prescription-details__flag.is-draft {
+  color: #8a5b09;
+  background: #fff7e5;
+  border: 1px solid #f8e5b5;
+}
+
+.doctor-prescription-details__flag.is-waiting {
+  color: #285f78;
+  background: #eaf7fc;
+  border: 1px solid #cdeaf5;
+}
+
+.doctor-prescription-details__flag.is-superseded {
+  color: #8c3127;
+  background: #fff0ed;
+  border: 1px solid #f6d5ce;
+}
+
+.doctor-prescription-details__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 18px;
+}
+
+.doctor-prescription-details__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #74857d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.doctor-prescription-details__facts dt svg {
+  color: #93a69d;
+}
+
+.doctor-prescription-details__facts dd {
+  margin: 4px 0 0;
+  color: #20362e;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.doctor-prescription-details__main,
+.doctor-prescription-details__side {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.doctor-prescription-details__card {
+  padding: 17px;
+  border-radius: 16px;
+  border: 1px solid var(--rx-detail-border);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(24, 60, 48, 0.035);
+}
+
+.doctor-prescription-details__card.is-guidance {
+  background: #f6fcf8;
+  border-color: #d9eee2;
+}
+
+.doctor-prescription-details__section-heading {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4f7667;
+}
+
+.doctor-prescription-details__section-heading h3 {
+  margin: 4px 0 0;
+  color: #1b3029;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+
+.doctor-prescription-details__count {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #4b635a;
+  background: #f7faf8;
+  border: 1px solid #e9efec;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.doctor-prescription-details__medications {
+  display: grid;
+  gap: 10px;
+}
+
+.doctor-prescription-details__medications article {
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid #edf2ef;
+  background: #fcfefd;
+}
+
+.doctor-prescription-details__medications h4 {
+  margin: 0 0 8px;
+  color: #1e352c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.doctor-prescription-details__medications dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 7px 14px;
+}
+
+.doctor-prescription-details__medications dt {
+  color: #7c8d85;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.doctor-prescription-details__medications dd {
+  margin: 2px 0 0;
+  color: #354a41;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__notes {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #edf2ef;
+  background: #fcfefd;
+}
+
+.doctor-prescription-details__notes + .doctor-prescription-details__notes {
+  margin-top: 8px;
+}
+
+.doctor-prescription-details__notes strong {
+  color: #315f4e;
+  font-size: 10px;
+}
+
+.doctor-prescription-details__notes p {
+  margin: 4px 0 0;
+  color: #5f746b;
+  font-size: 10px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.doctor-prescription-details__amendment-facts {
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 9px 14px;
+}
+
+.doctor-prescription-details__amendment-facts dt {
+  color: #7c8d85;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.doctor-prescription-details__amendment-facts dd {
+  margin: 3px 0 0;
+  color: #354a41;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__amendment-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.doctor-prescription-details__amendment-list li {
+  padding: 10px 11px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 10px;
+  border: 1px solid #edf2ef;
+  background: #fcfefd;
+}
+
+.doctor-prescription-details__amendment-list li > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.doctor-prescription-details__amendment-list strong {
+  color: #1e352c;
+  font-size: 11px;
+}
+
+.doctor-prescription-details__amendment-list span {
+  color: #6c7f76;
+  font-size: 9px;
+}
+
+.doctor-prescription-details__record-link {
+  min-height: 30px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 7px;
+  color: #0d7253;
+  background: #f2fbf7;
+  border: 1px solid #d8f0e4;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.doctor-prescription-details__record-link.is-muted {
+  color: #52665e;
+  background: #fff;
+  border-color: #e5ede9;
+}
+
+.doctor-prescription-details__record-link:hover {
+  background: #e7f8ef;
+}
+
+.doctor-prescription-details__document-status,
+.doctor-prescription-details__side-meta {
+  margin: 0 0 9px;
+  color: #6f8179;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.doctor-prescription-details__side-value {
+  margin: 0 0 4px;
+  color: #1e352c;
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-details__button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.doctor-prescription-details__guidance {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #12815d;
+}
+
+.doctor-prescription-details__guidance h3 {
+  margin: 0;
+  color: #1b3a2f;
+  font-size: 12px;
+}
+
+.doctor-prescription-details__guidance p {
+  margin: 4px 0 0;
+  color: #6e8078;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.doctor-prescription-details__empty {
+  margin: 0;
+  padding: 16px 12px;
+  border-radius: 10px;
+  border: 1px dashed #dce8e2;
+  color: #7a8a83;
+  background: #fbfdfc;
+  font-size: 10px;
+  text-align: center;
+}
+
+.doctor-prescription-details__state {
+  min-height: 300px;
+  padding: 30px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  border-radius: 15px;
+  border: 1px dashed #dce8e2;
+  background: #fbfdfc;
+  color: #6d7f78;
+}
+
+.doctor-prescription-details__state h3 {
+  margin: 0;
+  color: #1d332b;
+  font-size: 15px;
+}
+
+.doctor-prescription-details__state p {
+  max-width: 520px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.doctor-prescription-details__state.is-error {
+  border-color: #f2d4cf;
+  background: #fffafa;
+  color: #8d5045;
+}
+
+.doctor-prescription-details__state.is-error h3 {
+  color: #7e2f22;
+}
+
+.doctor-prescription-details__spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #d8eee3;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: doctor-prescription-details-spin 700ms linear infinite;
+}
+
+@keyframes doctor-prescription-details-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1080px) {
+  .doctor-prescription-details__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .doctor-prescription-details__intro {
+    flex-direction: column;
+  }
+
+  .doctor-prescription-details__overview-main {
+    align-items: flex-start;
+  }
+
+  .doctor-prescription-details__amendment-list li {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-prescription-details__spinner {
+    animation-duration: 2s;
+  }
+}

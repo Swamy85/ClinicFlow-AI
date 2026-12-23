@@ -1,0 +1,44 @@
+.payment-history-page { min-height: calc(100vh - 91px); color: #19334b; }
+.payment-history-page__intro { margin: 3px 0 22px; }
+.payment-history-page__intro h2 { margin: 7px 0 5px; color: #064e3b; font-size: 25px; }
+.payment-history-page__intro p { margin: 0; color: #71869a; font-size: 13px; line-height: 1.6; }
+.payment-history-page__toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 17px; color: #526a60; font-size: 12px; font-weight: 700; }
+.payment-history-page__toolbar select { min-height: 38px; padding: 0 32px 0 11px; border: 1px solid #dfeaf1; border-radius: 9px; background: #fff; color: #064e3b; font: inherit; font-weight: 600; }
+.payment-history-page__toolbar > span { margin-left: auto; color: #71869a; font-weight: 500; }
+.payment-history-page__state, .payment-history-page__empty { min-height: 190px; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; border: 1px solid #dfeaf1; border-radius: 16px; background: #fff; color: #71869a; text-align: center; box-shadow: 0 8px 23px rgba(25,71,97,.045); }
+.payment-history-page__state.is-error { color: #9b302a; }
+.payment-history-page__state p, .payment-history-page__empty p { max-width: 590px; margin: 0; font-size: 13px; line-height: 1.7; }
+.payment-history-page__state button { min-height: 38px; padding: 8px 14px; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 9px; color: #fff; background: #064e3b; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.payment-history-page__empty > span { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 15px; color: #064e3b; background: #d1fae5; }
+.payment-history-page__empty h3 { margin: 1px 0 0; color: #19334b; font-size: 16px; }
+.payment-history-page__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.payment-history-page__card, .payment-history-page__detail { min-width: 0; padding: 20px; border: 1px solid #dfeaf1; border-radius: 16px; background: #fff; box-shadow: 0 8px 23px rgba(25,71,97,.045); }
+.payment-history-page__card-heading { min-width: 0; display: flex; align-items: center; gap: 11px; }
+.payment-history-page__icon { width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 13px; color: #064e3b; background: #d1fae5; }
+.payment-history-page__eyebrow { color: #078d75; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.payment-history-page__card-heading h3 { margin: 4px 0 0; color: #19334b; font-size: 15px; overflow-wrap: anywhere; }
+.payment-history-page__status { margin-left: auto; padding: 6px 9px; flex: 0 0 auto; border-radius: 20px; color: #365d50; background: #e7f2ed; font-size: 10px; font-weight: 750; }
+.payment-history-page__status--successful, .payment-history-page__status--refunded { color: #075b3c; background: #d1fae5; }
+.payment-history-page__status--pending, .payment-history-page__status--processing { color: #775d1e; background: #fff5d8; }
+.payment-history-page__status--failed, .payment-history-page__status--cancelled { color: #8b302a; background: #fff0ed; }
+.payment-history-page__metadata, .payment-history-page__detail-grid { margin: 17px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.payment-history-page__metadata div, .payment-history-page__detail-grid div { min-width: 0; }
+.payment-history-page__metadata dt, .payment-history-page__detail-grid dt { color: #71869a; font-size: 10px; font-weight: 700; }
+.payment-history-page__metadata dd, .payment-history-page__detail-grid dd { margin: 5px 0 0; color: #19334b; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.payment-history-page__metadata a, .payment-history-page__detail-grid a { color: #078d75; font-weight: 700; text-decoration: none; }
+.payment-history-page__detail-grid small { display: block; margin-top: 4px; color: #71869a; font-size: 10px; }
+.payment-history-page__card-footer { margin-top: 18px; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #edf2f4; }
+.payment-history-page__card-footer > strong { color: #064e3b; font-size: 18px; }
+.payment-history-page__card-footer a, .payment-history-page__back { display: inline-flex; align-items: center; gap: 6px; color: #078d75; font-size: 12px; font-weight: 750; text-decoration: none; }
+.payment-history-page__back { margin: 0 0 17px; color: #064e3b; }
+.payment-history-page__pagination { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 18px; color: #71869a; font-size: 12px; }
+.payment-history-page__pagination button { min-height: 36px; padding: 0 12px; border: 1px solid #dfeaf1; border-radius: 9px; background: #fff; color: #064e3b; font: inherit; font-weight: 700; cursor: pointer; }
+.payment-history-page__pagination button:disabled { opacity: .45; cursor: default; }
+.payment-history-page__detail-grid { margin-top: 20px; padding: 18px 0; border-top: 1px solid #edf2f4; border-bottom: 1px solid #edf2f4; }
+.payment-history-page__callout { margin-top: 17px; padding: 15px; border: 1px solid #dcefe6; border-radius: 11px; background: #f4faf8; }
+.payment-history-page__callout h4 { margin: 0 0 9px; color: #064e3b; font-size: 13px; }
+.payment-history-page__callout p { margin: 6px 0 0; color: #526a60; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.payment-history-page__callout--failure { border-color: #f4ddd8; background: #fff8f6; }
+.payment-history-page__callout--failure h4 { color: #8b302a; }
+@media (max-width: 850px) { .payment-history-page__list { grid-template-columns: 1fr; } }
+@media (max-width: 650px) { .payment-history-page__toolbar { align-items: flex-start; flex-direction: column; } .payment-history-page__toolbar > span { margin-left: 0; } .payment-history-page__card, .payment-history-page__detail { padding: 16px; } .payment-history-page__metadata, .payment-history-page__detail-grid { grid-template-columns: 1fr; } .payment-history-page__pagination { gap: 9px; } .payment-history-page__card-heading { align-items: flex-start; flex-wrap: wrap; } .payment-history-page__status { margin-left: 55px; } }

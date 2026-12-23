@@ -1,0 +1,115 @@
+.appointment-details-page {
+  min-height: 100vh;
+  padding: 40px 24px 64px;
+  color: #173b2b;
+  background: #f4faf7;
+}
+
+.appointment-details-page__shell {
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.appointment-details-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: #08734f;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.appointment-details-page__back:hover,
+.appointment-details-page__back:focus-visible { color: #064e3b; text-decoration: underline; }
+
+.appointment-details-page__heading,
+.appointment-details-page__card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.appointment-details-page__heading { margin-bottom: 22px; }
+.appointment-details-page__heading > div > span,
+.appointment-details-page__card-heading > div > span { color: #6c8b7c; font-size: 10px; font-weight: 800; letter-spacing: 1.1px; }
+.appointment-details-page__heading h1 { margin: 5px 0; color: #064e3b; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.7px; }
+.appointment-details-page__heading p { margin: 0; color: #6a8176; font-size: 13px; }
+.appointment-details-page__heading > svg { flex: 0 0 auto; color: #10b981; }
+.appointment-details-page__heading-actions { display: flex; align-items: center; gap: 14px; }
+.appointment-details-page__heading-actions > svg { flex: 0 0 auto; color: #10b981; }
+
+.appointment-details-page__card {
+  display: grid;
+  gap: 22px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid #dfede5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(6, 78, 59, .07);
+}
+
+.appointment-details-page__card-heading h2 { margin: 5px 0 0; color: #173b2b; font-size: 19px; }
+.appointment-details-page__status { padding: 7px 11px; border-radius: 99px; color: #075b3c; background: #d1fae5; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.appointment-details-page__status.is-pending { color: #805b08; background: #fff5cf; }
+.appointment-details-page__status.is-cancelled { color: #9b302a; background: #fff0ed; }
+.appointment-details-page__status.is-no_show { color: #67429b; background: #f2eaff; }
+
+.appointment-details-page__doctor { display: flex; align-items: center; gap: 13px; padding: 16px; border-radius: 13px; background: #f0faf4; }
+.appointment-details-page__doctor-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: #08734f; background: #d1fae5; }
+.appointment-details-page__doctor > div { display: grid; gap: 4px; }
+.appointment-details-page__doctor strong { color: #123f2d; font-size: 15px; }
+.appointment-details-page__doctor span { color: #658073; font-size: 12px; }
+
+.appointment-details-page__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.appointment-details-page__facts > div { min-width: 0; padding-bottom: 13px; border-bottom: 1px solid #edf2ee; }
+.appointment-details-page__facts dt { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #6a8176; font-size: 11px; font-weight: 700; }
+.appointment-details-page__facts dt svg { color: #10b981; }
+.appointment-details-page__facts dd { margin: 0; color: #173b2b; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.appointment-details-page__facts .appointment-details-page__reference { color: #668174; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+
+.appointment-details-page__note { padding: 14px 16px; border: 1px solid #d9eee2; border-radius: 12px; background: #f8fcfa; }
+.appointment-details-page__note h3 { margin: 0 0 7px; color: #064e3b; font-size: 13px; }
+.appointment-details-page__note p { margin: 0; color: #506b5e; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.appointment-details-page__note small { display: block; margin-top: 8px; color: #73867d; font-size: 11px; }
+.appointment-details-page__note.is-cancelled { border-color: #f0d5d1; background: #fff8f7; }
+.appointment-details-page__note.is-cancelled h3 { color: #9b302a; }
+
+.appointment-details-page__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.appointment-details-page__actions button,
+.appointment-details-page__state button,
+.appointment-details-page__state a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #0b8059;
+  border-radius: 9px;
+  color: #fff;
+  background: #08734f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+}
+.appointment-details-page__actions button.is-cancel { border-color: #f0c7c1; color: #9b302a; background: #fff5f3; }
+.appointment-details-page__feedback { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid #b9e7d2; border-radius: 10px; color: #075b3c; background: #edfbf2; font-size: 12px; }
+
+.appointment-details-page__state { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; border: 1px solid #dfede5; border-radius: 16px; color: #5d7769; background: #fff; text-align: center; font-size: 13px; }
+.appointment-details-page__state p { max-width: 440px; margin: 0; line-height: 1.6; }
+.appointment-details-page__state.is-error { color: #795e5a; }
+.appointment-details-page__state.is-error strong { color: #8c332b; font-size: 17px; }
+.appointment-details-page__spinner { width: 24px; height: 24px; border: 3px solid #d1fae5; border-top-color: #10b981; border-radius: 50%; animation: appointment-details-spin .8s linear infinite; }
+@keyframes appointment-details-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .appointment-details-page { padding: 24px 15px 44px; }
+  .appointment-details-page__facts { grid-template-columns: 1fr; gap: 12px; }
+  .appointment-details-page__card-heading { align-items: flex-start; }
+  .appointment-details-page__status { margin-top: 4px; }
+}

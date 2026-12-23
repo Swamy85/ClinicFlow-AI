@@ -1,0 +1,22 @@
+<CodeBlock language="gitignore" editable>
+# Dependencies
+node_modules/
+
+Environment variables and secrets
+.env
+.env.*
+!.env.example
+Build output
+dist/
+build/
+Logs
+.log
+npm-debug.log
+Testing
+coverage/
+Editor and operating system files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+</CodeBlock>

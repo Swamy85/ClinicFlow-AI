@@ -1,0 +1,32 @@
+.prescriptions-page { color: #19334b; }
+.prescriptions-page__filters { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: #526a60; font-size: 12px; font-weight: 700; }
+.prescriptions-page__filters select { min-height: 38px; padding: 0 32px 0 11px; border: 1px solid #dfeaf1; border-radius: 9px; background: #fff; color: #064e3b; font: inherit; font-weight: 600; }
+.prescription-card .lab-reports-page__actions { flex-wrap: wrap; }
+.prescription-status--active { color: #075b3c; background: #d1fae5; }
+.prescription-status--completed { color: #365d50; background: #e7f2ed; }
+.prescription-status--cancelled { color: #8b3e36; background: #fff0ed; }
+.prescription-status--expired { color: #755c21; background: #fff6d9; }
+.prescriptions-page__back { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 17px; color: #064e3b; font-size: 12px; font-weight: 700; text-decoration: none; }
+.prescriptions-page__detail-card, .prescriptions-page__medications { padding: 22px; border: 1px solid #dfeaf1; border-radius: 15px; background: #fff; box-shadow: 0 8px 23px rgba(25, 71, 97, .045); }
+.prescriptions-page__detail-heading { display: flex; align-items: center; gap: 12px; }
+.prescriptions-page__icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #064e3b; background: #d1fae5; }
+.prescriptions-page__detail-heading h2 { margin: 3px 0 0; color: #064e3b; font-size: 20px; }
+.prescriptions-page__detail-heading .lab-reports-page__badge { margin-left: auto; }
+.prescriptions-page__metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 22px 0 0; }
+.prescriptions-page__metadata div { min-width: 0; }
+.prescriptions-page__metadata dt, .prescriptions-page__medication dt { color: #078d75; font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+.prescriptions-page__metadata dd, .prescriptions-page__medication dd { margin: 5px 0 0; color: #526a60; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.prescriptions-page__notes { margin-top: 18px; padding: 14px; border-radius: 10px; background: #f1faf5; color: #064e3b; font-size: 12px; }
+.prescriptions-page__notes p { margin: 6px 0 0; color: #526a60; line-height: 1.6; white-space: pre-wrap; }
+.prescriptions-page__detail-card > .lab-reports-page__actions { display: flex; flex-direction: row; justify-content: flex-start; margin-top: 18px; }
+.prescriptions-page__medications { margin-top: 18px; }
+.prescriptions-page__section-title { display: flex; align-items: flex-start; gap: 10px; color: #064e3b; }
+.prescriptions-page__section-title h2 { margin: 0; font-size: 18px; }
+.prescriptions-page__section-title p { margin: 5px 0 0; color: #71869a; font-size: 12px; }
+.prescriptions-page__medication-list { display: grid; gap: 12px; margin-top: 17px; }
+.prescriptions-page__medication { padding: 16px; border: 1px solid #e5eee9; border-radius: 12px; background: #fbfdfc; }
+.prescriptions-page__medication h3 { margin: 0 0 13px; color: #064e3b; font-size: 15px; }
+.prescriptions-page__medication dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.documents-page__card .lab-reports-page__actions { flex-direction: row; }
+.documents-page__download-error { margin: 0 0 14px; padding: 11px 13px; border-radius: 9px; color: #8b302a; background: #fff0ed; font-size: 12px; }
+@media (max-width: 700px) { .prescriptions-page__filters { align-items: flex-start; flex-direction: column; } .prescriptions-page__metadata, .prescriptions-page__medication dl { grid-template-columns: 1fr; } .prescriptions-page__detail-card, .prescriptions-page__medications { padding: 17px; } }

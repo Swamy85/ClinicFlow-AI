@@ -1,0 +1,958 @@
+.admin-users-page {
+  --admin-emerald: #064e3b;
+  --admin-green: #10b981;
+  --admin-mint: #d1fae5;
+}
+
+.admin-users-page * {
+  box-sizing: border-box;
+}
+
+.admin-users-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-users-notice {
+  padding: 11px 14px;
+  border: 1px solid #cfe2f5;
+  border-radius: 11px;
+  color: #1e4e79;
+  background: #f4f9ff;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.admin-users-notice--success {
+  border-color: #b9e7d0;
+  color: #047857;
+  background: #f1faf5;
+}
+
+.admin-users-notice--error {
+  border-color: #fecdd3;
+  color: #9f1239;
+  background: #fff1f2;
+}
+
+.admin-users-notice--info {
+  border-color: #cfe2f5;
+  color: #1e4e79;
+  background: #f4f9ff;
+}
+
+.admin-users-filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+  align-items: end;
+}
+
+.admin-users-filters__search {
+  grid-column: span 2;
+}
+
+.admin-users-filters__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-users-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-users-search svg {
+  position: absolute;
+  left: 11px;
+  color: #7c8f86;
+  pointer-events: none;
+}
+
+.admin-users-search .staff-input {
+  padding-left: 34px;
+  flex: 1 1 auto;
+}
+
+.admin-users-filters .staff-input {
+  width: 100%;
+  min-height: 38px;
+  flex: 1 1 auto;
+  font-size: 12px;
+}
+
+.admin-users-list-heading {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #eef5f1;
+}
+
+.admin-users-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.admin-users-table th {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5efe9;
+  background: #f6fbf8;
+  color: #6b7f76;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-users-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #eff6f2;
+  color: #2b423a;
+  vertical-align: middle;
+}
+
+.admin-users-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-users-table tbody tr:hover {
+  background: #fbfefc;
+}
+
+.admin-users-table__muted {
+  color: #71817c;
+}
+
+.admin-users-table__number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-users-table th.admin-users-table__number {
+  text-align: right;
+}
+
+.admin-users-table__actions-heading {
+  text-align: right;
+}
+
+.admin-users-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.admin-users-person__avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  color: var(--admin-emerald);
+  background: var(--admin-mint);
+}
+
+.admin-users-person strong {
+  display: block;
+  color: #203b33;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.admin-users-person small {
+  display: block;
+  margin-top: 2px;
+  color: #71817c;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.admin-users-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.admin-users-pagination {
+  margin: 0;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #eef5f1;
+}
+
+.admin-users-pagination p {
+  margin: 0;
+  color: #71817c;
+  font-size: 11px;
+}
+
+.admin-users-pagination__controls {
+  display: flex;
+  gap: 7px;
+}
+
+.admin-users-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgb(6 78 59 / 36%);
+  overflow-y: auto;
+}
+
+.admin-users-modal {
+  width: min(100%, 440px);
+  padding: 22px;
+  border: 1px solid var(--admin-border, #e7eeea);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(6 78 59 / 22%);
+}
+
+.admin-users-modal--form {
+  width: min(100%, 500px);
+}
+
+.admin-users-modal__icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #047857;
+  background: #d1fae5;
+}
+
+.admin-users-modal__icon.is-danger {
+  color: #9f1239;
+  background: #ffe4e6;
+}
+
+.admin-users-modal h3 {
+  margin: 0;
+  color: #064e3b;
+  font-size: 17px;
+  font-weight: 780;
+}
+
+.admin-users-modal > p {
+  margin: 7px 0 0;
+  color: #71817c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-users-modal__actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-users-status-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-users-status-panel__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-users-status-panel__facts div {
+  padding: 10px 12px;
+  border: 1px solid #e7eeea;
+  border-radius: 10px;
+  background: #fbfdfc;
+}
+
+.admin-users-status-panel__facts dt {
+  color: #8a9992;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-users-status-panel__facts dd {
+  margin: 4px 0 0;
+  color: #263b33;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-users-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-users-help {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #71817c;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.admin-users-help svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #0f766e;
+}
+
+.admin-users-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.admin-users-history li {
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #e7eeea;
+  border-radius: 11px;
+  background: #fbfdfc;
+}
+
+.admin-users-history__icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: #047857;
+  background: #d1fae5;
+}
+
+.admin-users-history strong {
+  display: block;
+  color: #263b33;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.admin-users-history span {
+  display: block;
+  margin-top: 3px;
+  color: #8a9992;
+  font-size: 10px;
+}
+
+.admin-users-permission-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.admin-users-links {
+  margin-top: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-users-stat-link {
+  margin-top: 10px;
+}
+
+.admin-users-safeguards {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  color: #5c6f67;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1080px) {
+  .admin-users-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-users-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-users-filters__search {
+    grid-column: 1 / -1;
+  }
+
+  .admin-users-list-heading {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-users-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-users-intro-actions {
+    width: 100%;
+  }
+
+  .admin-users-intro-actions > * {
+    flex: 1;
+  }
+
+  .admin-users-status-panel__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-users-row-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-users-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-users-modal {
+    padding: 18px;
+  }
+}
+
+/* Doctor and department management */
+.admin-doctors-management {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-doctors-modal {
+  max-width: 760px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.admin-doctors-form-grid,
+.admin-doctors-fee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-doctors-textarea {
+  min-height: 92px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.admin-doctors-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-doctors-specialties {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.admin-doctors-specialties__fieldset {
+  border: 1px solid #d7e5dd;
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+  margin: 0;
+}
+
+.admin-doctors-specialties__fieldset legend {
+  padding: 0 6px;
+  color: var(--admin-emerald);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-doctors-specialties__fieldset legend span {
+  margin-left: 8px;
+  color: #6b7f75;
+  font-weight: 600;
+}
+
+.admin-doctors-specialties__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 2px 4px 2px 0;
+}
+
+.admin-doctors-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #29443a;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.admin-doctors-checkbox input {
+  accent-color: var(--admin-green);
+}
+
+.admin-doctors-fee-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-doctors-fee-input > span {
+  position: absolute;
+  left: 11px;
+  color: #6b7f75;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.admin-doctors-fee-input .staff-input {
+  padding-left: 26px;
+}
+
+.admin-doctors-fee-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.admin-doctors-fee-card {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #d9ebe2;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fdfa, #eefaf3);
+}
+
+.admin-doctors-fee-card span {
+  color: #5f746a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.admin-doctors-fee-card strong {
+  color: var(--admin-emerald);
+  font-size: 18px;
+}
+
+.admin-doctors-subheading {
+  margin: 18px 0 8px;
+  color: var(--admin-emerald);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admin-doctors-availability__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-doctors-schedule-table td,
+.admin-doctors-schedule-table th {
+  font-size: 12px;
+}
+
+.admin-doctors-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-doctors-list li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #e2ece7;
+  border-radius: 10px;
+  background: #fbfdfc;
+  font-size: 12px;
+}
+
+.admin-doctors-list li strong {
+  color: var(--admin-emerald);
+}
+
+.admin-doctors-muted {
+  color: #6b7f75;
+  font-size: 12px;
+}
+
+.admin-doctors-help {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #cdeee0;
+  border-radius: 10px;
+  background: #f1fbf6;
+  color: #047857;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-doctors-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px dashed #cfe0d7;
+  border-radius: 12px;
+  color: #5f746a;
+  background: #fbfdfc;
+  font-size: 13px;
+}
+
+.admin-doctors-empty p {
+  margin: 0;
+}
+
+.admin-doctors-catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-doctors-catalogue > div {
+  padding: 12px 14px;
+  border: 1px solid #d9ebe2;
+  border-radius: 12px;
+  background: #f8fdfa;
+}
+
+.admin-doctors-catalogue strong {
+  color: var(--admin-emerald);
+}
+
+.admin-doctors-catalogue p {
+  margin: 6px 0 0;
+  color: #4b6257;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .admin-doctors-form-grid,
+  .admin-doctors-fee-grid,
+  .admin-doctors-availability__summary,
+  .admin-doctors-catalogue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-doctors-specialties__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-doctors-specialties__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Staff management */
+.admin-staff-workload__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.admin-staff-workload__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid #d9ebe2;
+  border-radius: 12px;
+  background: #f8fdfa;
+}
+
+.admin-staff-workload__card > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-staff-workload__card strong {
+  color: var(--admin-emerald);
+  font-size: 13px;
+}
+
+.admin-staff-workload__card span {
+  color: #6b7f75;
+  font-size: 11.5px;
+}
+
+.admin-staff-workload__card dl {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+}
+
+.admin-staff-workload__card dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.admin-staff-workload__card dt {
+  color: #7c8f86;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-staff-workload__card dd {
+  margin: 0;
+  color: #29443a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-staff-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-staff-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-staff-form__wide {
+  grid-column: 1 / -1;
+}
+
+.admin-staff-form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-staff-permission-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-staff-permission-summary span {
+  padding: 6px 11px;
+  border: 1px solid #d9ebe2;
+  border-radius: 999px;
+  background: #f4fbf7;
+  color: #4b6257;
+  font-size: 11.5px;
+}
+
+.admin-staff-permission-summary strong {
+  color: var(--admin-emerald);
+}
+
+.admin-staff-permission-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-staff-permission-group {
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid #d7e5dd;
+  border-radius: 12px;
+  background: #fbfdfc;
+}
+
+.admin-staff-permission-group legend {
+  padding: 0 6px;
+  color: var(--admin-emerald);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-staff-permission-group__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.admin-staff-permission {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid #e2eee8;
+  border-radius: 9px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.35;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.admin-staff-permission.is-checked {
+  border-color: #9fdcbf;
+  background: #f1faf5;
+}
+
+.admin-staff-permission input {
+  margin-top: 2px;
+  accent-color: var(--admin-green);
+}
+
+.admin-staff-permission span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-staff-permission strong {
+  color: #29443a;
+  font-weight: 600;
+}
+
+.admin-staff-permission small {
+  color: #7c8f86;
+  font-size: 10.5px;
+}
+
+.admin-staff-permission-changes ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #29443a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admin-staff-task-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-staff-task-summary span {
+  padding: 6px 11px;
+  border: 1px solid #d9ebe2;
+  border-radius: 999px;
+  background: #f4fbf7;
+  color: #4b6257;
+  font-size: 11.5px;
+}
+
+.admin-staff-task-summary strong {
+  color: var(--admin-emerald);
+}
+
+.admin-staff-task-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-staff-task-toolbar .staff-label {
+  min-width: 190px;
+  margin: 0;
+}
+
+.admin-staff-task-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-staff-task-form {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #d9ebe2;
+  border-radius: 12px;
+  background: #f8fdfa;
+}
+
+.admin-staff-task-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 320px;
+}
+
+.admin-staff-task-cell strong {
+  color: #213f34;
+  font-size: 12px;
+}
+
+.admin-staff-task-cell small {
+  color: #7c8f86;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.admin-staff-reassign {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .admin-staff-form,
+  .admin-staff-permission-group__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

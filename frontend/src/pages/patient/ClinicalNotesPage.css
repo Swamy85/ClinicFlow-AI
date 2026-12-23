@@ -1,0 +1,27 @@
+.clinical-notes-page { min-height: calc(100vh - 91px); }
+.clinical-notes-page__intro { margin: 3px 0 22px; }
+.clinical-notes-page__intro h2 { margin: 7px 0 5px; color: #064e3b; font-size: 25px; }
+.clinical-notes-page__intro p { max-width: 760px; margin: 0; color: #71869a; font-size: 13px; line-height: 1.65; }
+.clinical-notes-page__state, .clinical-notes-page__empty { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; border: 1px solid #dfeaf1; border-radius: 16px; color: #71869a; background: #fff; text-align: center; }
+.clinical-notes-page__state.is-error { color: #9b302a; }
+.clinical-notes-page__state p, .clinical-notes-page__empty p { max-width: 570px; margin: 0; font-size: 13px; line-height: 1.7; }
+.clinical-notes-page__state button { min-height: 38px; padding: 8px 14px; border: 0; border-radius: 9px; color: #fff; background: #064e3b; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.clinical-notes-page__empty > span { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 15px; color: #064e3b; background: #d1fae5; }
+.clinical-notes-page__empty h3 { max-width: 600px; margin: 1px 0 0; color: #19334b; font-size: 16px; }
+.clinical-notes-page__list { display: grid; gap: 15px; }
+.clinical-notes-page__card { padding: 20px; border: 1px solid #dfeaf1; border-radius: 16px; background: #fff; box-shadow: 0 8px 23px rgba(25, 71, 97, .045); }
+.clinical-notes-page__heading { display: flex; align-items: center; gap: 11px; }
+.clinical-notes-page__heading > span:first-child { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; color: #064e3b; background: #d1fae5; }
+.clinical-notes-page__heading > div { min-width: 0; flex: 1; }
+.clinical-notes-page__heading h3 { margin: 0; color: #19334b; font-size: 16px; overflow-wrap: anywhere; }
+.clinical-notes-page__heading p { margin: 4px 0 0; color: #71869a; font-size: 11px; }
+.clinical-notes-page__badge { padding: 6px 9px; border-radius: 16px; color: #075b3c; background: #d1fae5; font-size: 10px; font-weight: 750; }
+.clinical-notes-page__content { margin-top: 16px; padding: 15px; border-radius: 11px; color: #314b5f; background: #f8fafc; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.clinical-notes-page__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; color: #71869a; font-size: 11px; }
+.clinical-notes-page__meta span { display: inline-flex; align-items: center; gap: 5px; }
+.clinical-notes-page__meta a { color: #078d75; font-weight: 700; text-decoration: none; }
+.clinical-notes-page__meta a:hover { text-decoration: underline; }
+.clinical-notes-page__pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; color: #60798b; font-size: 12px; }
+.clinical-notes-page__pagination button { min-height: 36px; display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border: 1px solid #dfeaf1; border-radius: 9px; color: #064e3b; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.clinical-notes-page__pagination button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 500px) { .clinical-notes-page__card { padding: 15px; } .clinical-notes-page__heading { align-items: flex-start; flex-wrap: wrap; } .clinical-notes-page__badge { margin-left: 53px; } }

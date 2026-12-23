@@ -1,0 +1,23 @@
+.patient-doctors-content {
+  padding: 0 !important;
+}
+
+.patient-doctors-content > .doctors-page {
+  min-height: calc(100vh - 91px);
+}
+
+.patient-doctors-content > .doctor-profile-page {
+  min-height: calc(100vh - 91px);
+}
+
+.patient-doctors-content > .doctor-not-found {
+  min-height: calc(100vh - 91px);
+}
+
+@media (max-width: 760px) {
+  .patient-doctors-content > .doctors-page,
+  .patient-doctors-content > .doctor-profile-page,
+  .patient-doctors-content > .doctor-not-found {
+    min-height: calc(100vh - 76px);
+  }
+}

@@ -1,0 +1,352 @@
+.admin-portal {
+  --admin-emerald: #064e3b;
+  --admin-green: #10b981;
+  --admin-mint: #d1fae5;
+  --admin-text: #172b27;
+  --admin-muted: #71817c;
+  --admin-border: #e7eeea;
+  min-height: 100vh;
+  display: flex;
+  background: #f8fafc;
+  color: var(--admin-text);
+  font-family: inherit;
+}
+
+.admin-portal * {
+  box-sizing: border-box;
+}
+
+.admin-portal__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  background: rgb(6 78 59 / 32%);
+  cursor: pointer;
+}
+
+.admin-portal__sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 258px;
+  min-width: 258px;
+  height: 100vh;
+  padding: 27px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  overflow-y: auto;
+  border-right: 1px solid var(--admin-border);
+  background: #fff;
+}
+
+.admin-portal__brand {
+  min-height: 47px;
+  margin: 0 5px 38px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--admin-emerald);
+  text-decoration: none;
+}
+
+.admin-portal__brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #064e3b, #10b981);
+  box-shadow: 0 8px 18px rgb(6 78 59 / 18%);
+}
+
+.admin-portal__brand strong,
+.admin-portal__brand small {
+  display: block;
+  line-height: 1.15;
+}
+
+.admin-portal__brand strong {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.admin-portal__brand small {
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.admin-portal__section-label {
+  margin: 0 0 9px;
+  padding: 0 11px;
+  color: #9aa9a2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.admin-portal__section-label--spaced {
+  margin-top: 22px;
+}
+
+.admin-portal__navigation {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-portal__nav-item {
+  min-height: 42px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  color: #4b6158;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.admin-portal__nav-item:hover {
+  color: var(--admin-emerald);
+  background: #f1f7f4;
+}
+
+.admin-portal__nav-item.is-active {
+  color: var(--admin-emerald);
+  background: var(--admin-mint);
+  font-weight: 750;
+}
+
+.admin-portal__nav-item:focus-visible {
+  outline: 3px solid var(--admin-green);
+  outline-offset: 2px;
+}
+
+.admin-portal__sidebar-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-portal__sidebar-identity {
+  padding: 0 11px 12px;
+}
+
+.admin-portal__sidebar-identity strong,
+.admin-portal__sidebar-identity span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-portal__sidebar-identity strong {
+  color: #263b33;
+  font-size: 12px;
+}
+
+.admin-portal__sidebar-identity span {
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.admin-portal__logout {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  color: #4b6158;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.admin-portal__logout:hover:not(:disabled) {
+  color: #9f1239;
+  border-color: #fecdd3;
+  background: #fff1f2;
+}
+
+.admin-portal__logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-portal__logout:focus-visible,
+.admin-portal__menu-button:focus-visible,
+.admin-portal__account:focus-visible {
+  outline: 3px solid var(--admin-green);
+  outline-offset: 2px;
+}
+
+.admin-portal__main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-portal__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 72px;
+  padding: 14px clamp(16px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--admin-border);
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(8px);
+}
+
+.admin-portal__menu-button {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  color: var(--admin-emerald);
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-portal__page-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-portal__page-heading span {
+  display: block;
+  color: #9aa9a2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.admin-portal__page-heading h1 {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--admin-emerald);
+  font-size: 18px;
+  font-weight: 780;
+  letter-spacing: -0.3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-portal__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-portal__account {
+  min-height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.admin-portal__avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: #047857;
+  background: var(--admin-mint);
+}
+
+.admin-portal__account-copy strong,
+.admin-portal__account-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-portal__account-copy strong {
+  max-width: 150px;
+  color: #263b33;
+  font-size: 12px;
+}
+
+.admin-portal__account-copy small {
+  margin-top: 1px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.admin-portal__content {
+  width: 100%;
+  max-width: 1320px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+@media (max-width: 900px) {
+  .admin-portal__account-copy strong {
+    max-width: 96px;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-portal__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+
+  .admin-portal__sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-portal__menu-button {
+    display: grid;
+  }
+
+  .admin-portal__topbar {
+    min-height: 64px;
+  }
+
+  .admin-portal__account-copy {
+    display: none;
+  }
+
+  .admin-portal__account {
+    padding: 0 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-portal__sidebar {
+    transition: none;
+  }
+}
