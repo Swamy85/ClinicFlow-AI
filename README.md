@@ -230,6 +230,8 @@ PHARMACY_EXPIRY_WARNING_DAYS=30
 
 Never commit actual credentials, API keys, passwords, or database connection strings to GitHub.
 
+For deployment, set the Render backend's `CLIENT_URL` to the deployed Vercel frontend origin (for example, `https://your-app.vercel.app`). The backend uses this URL for CORS and for email verification and password-reset links. The Vercel rewrite in `frontend/vercel.json` allows direct visits to frontend routes such as `/reset-password?token=...`.
+
 ## 🧪 Testing
 
 The project uses:
